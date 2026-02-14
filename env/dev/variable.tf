@@ -11,11 +11,18 @@ variable "azure_container_app" {
     name                = string
     location            = string
     resource_group_name = string
-    
+
   }))
 }
 
+variable "azure_container_apps_env" {
+  type = map(object({
+    name                = string
+    location            = string
+    resource_group_name = string
 
+  }))
+}
 
 variable "application_insights" {
   type = map(object({
@@ -59,12 +66,12 @@ variable "acrs" {
 
 variable "application_gateways" {
   type = map(object({
-    name                             = string
-    location                         = string
-    resource_group_name              = string
-    frontend_ip_configuration_name  = string
-    frontend_port_name              = string
-    listener_name                   = string
+    name                           = string
+    location                       = string
+    resource_group_name            = string
+    frontend_ip_configuration_name = string
+    frontend_port_name             = string
+    listener_name                  = string
   }))
 }
 

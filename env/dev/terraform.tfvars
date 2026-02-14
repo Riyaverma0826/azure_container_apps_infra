@@ -2,7 +2,7 @@ resource_groups = {
   "rg1" = {
     name     = "dev-csx-app-resource-group"
     location = "eastus"
-    tags     = {
+    tags = {
       environment = "dev"
     }
   }
@@ -14,6 +14,15 @@ azure_container_app = {
     location            = "eastus"
     resource_group_name = "dev-csx-app-resource-group"
 
+  }
+}
+
+azure_container_apps_env = {
+  "container_app_env1" = {
+    name                = "dev-csx-container-apps-env"
+    location            = "eastus"
+    resource_group_name = "dev-csx-app-resource-group"
+    workspace_key       = "law1"
   }
 }
 
@@ -58,10 +67,26 @@ acrs = {
 }
 
 application_gateways = {
-  "appgw1" = {
+  appgw1 = {
     name                = "dev-csx-app-gateway"
-    location            = "eastus"
+    location            = "Central India"
     resource_group_name = "dev-csx-app-resource-group"
+
+    frontend_ip_configuration_name = "frontend-ip"
+    frontend_port_name             = "port80"
+    listener_name                  = "listener"
+
+    http_setting_name             = "http-setting"
+    backend_address_pool_name     = "backend-pool"
+    gateway_ip_configuration_name = "gateway-ip-config"
+    request_routing_rule_name     = "routing-rule"
+
+    # App Gateway infra
+    subnet_id            = module.subnets["subnet1"].id
+    public_ip_address_id = module.public_ips["pip1"].id
+
+    # 🔥 Container App FQDN
+    backend_fqdn = module.azure_container_apps["app1"].latest_revision_fqdn
   }
 }
 

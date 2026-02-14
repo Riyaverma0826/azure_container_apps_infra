@@ -2,7 +2,7 @@
 
 resource "azurerm_container_app" "container_app" {
   name                         = var.container_app_name
-  container_app_environment_id = azurerm_container_app_environment.container_app_environment.id
+  container_app_environment_id = var.container_app_environment_name
   resource_group_name          = var.resource_group_name
   revision_mode                = "Single"
 
